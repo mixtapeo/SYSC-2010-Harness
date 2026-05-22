@@ -3,7 +3,7 @@ import time
 import math
 import pandas as pd
 
-CSV_FILE_PATH = "/home/user/Desktop/plotter/shared_lab_data/ecg_live.csv"
+CSV_FILE_PATH = "/home/user/Desktop/shared_lab_data/ecg_live.csv"
 
 # Ensure the shared data directory exists
 os.makedirs(os.path.dirname(CSV_FILE_PATH), exist_ok=True)

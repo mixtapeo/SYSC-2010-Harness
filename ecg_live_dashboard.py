@@ -44,7 +44,7 @@ def animate(i):
         ax.clear()
         ax.plot(recent_data['timestamp'], recent_data['ecg_value'], color='#00ffcc', linewidth=2)
 
-        ax.set_title("Real-Time Student ECG Signal Input", fontsize=14, color='white', pad=15)
+        # ax.set_title("Real-Time Student ECG Signal Input", fontsize=14, color='white', pad=15)
         ax.set_ylabel("Voltage (mV)", fontsize=12)
         ax.set_xlabel("Time Stream", fontsize=12)
         ax.grid(True, linestyle='--', alpha=0.3, color='gray')
@@ -52,7 +52,7 @@ def animate(i):
     except Exception:
         pass
 
-ani = FuncAnimation(fig, animate, cache_frame_data=False, interval=50)
+ani = FuncAnimation(fig, animate, cache_frame_data=False, interval=200)
 plt.tight_layout()
 
 manager = plt.get_current_fig_manager()

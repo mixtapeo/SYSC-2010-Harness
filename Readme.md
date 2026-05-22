@@ -11,3 +11,6 @@ if you dont have a master image already, flash piOS, load it onto a pi, configur
 1. ecg_live_dashboard.py: monitors the CSV at CSV_FILE_PATH and creates a matplotlib graph.
 2. ~/.config/autostart/plotter.desktop (for X11, not wayland): the autostart will launch the vnc server and also launch the ecg_live_dashboard.py with right environment.
 3. Enable ssh and vnc with sudo raspi-config. For previous step to work also change to ui backend to x11 instead of wayland
+
+# Notes
+1. pi gets really hot (90degC) when plotter and VNC connected. Maybe get a cooler each?
