@@ -16,7 +16,7 @@ from matplotlib.animation import FuncAnimation
 matplotlib.rcParams['toolbar'] = 'None'
 
 # Clean path mapping directly within your project folder
-CSV_FILE_PATH = "/home/user/Desktop/plotter/shared_lab_data/ecg_live.csv"
+CSV_FILE_PATH = "/home/user/Desktop/shared_lab_data/ecg_live.csv"
 
 # Set up the Matplotlib plot window using dark mode styles
 plt.style.use('dark_background')

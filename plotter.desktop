@@ -1,0 +1,6 @@
+# ~/.config/autostart/plotter.desktop
+[Desktop Entry]
+Type=Application
+Name=Lab Setup Launcher
+Exec=sh -c "xrandr --output DSI-2; vncserver-virtual -RandR=1920x1080 > /home/user/vnc_error.log 2>&1; sleep 2; env DISPLAY=:0 /home/user/Desktop/plotter/env/bin/python /home/user/Desktop/plotter/live_ecg_dashboard.py"
+Terminal=false

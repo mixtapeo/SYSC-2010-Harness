@@ -1,4 +1,0 @@
-# /home/user/.config/labwc/autostart
-wlr-randr --output DSI-2 --transform 90
-sleep 1
-/home/user/Desktop/plotter/env/bin/python /home/user/Desktop/plotter/live_ecg_dashboard.py &
