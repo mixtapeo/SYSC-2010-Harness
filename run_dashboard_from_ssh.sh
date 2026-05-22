@@ -7,4 +7,4 @@ export WAYLAND_DISPLAY=wayland-0
 export DISPLAY=:0
 
 # 3. Fire up the Python dashboard script
-/home/user/Desktop/erm/env/bin/python /home/user/Desktop/erm/live_ecg_dashboard.py
+/home/user/Desktop/erm/env/bin/python /home/user/Desktop/plotter/live_ecg_dashboard.py

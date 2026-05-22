@@ -16,12 +16,16 @@ from matplotlib.animation import FuncAnimation
 matplotlib.rcParams['toolbar'] = 'None'
 
 # Clean path mapping directly within your project folder
-CSV_FILE_PATH = "/home/user/Desktop/erm/shared_lab_data/ecg_live.csv"
+CSV_FILE_PATH = "/home/user/Desktop/plotter/shared_lab_data/ecg_live.csv"
 
 # Set up the Matplotlib plot window using dark mode styles
 plt.style.use('dark_background')
-fig, ax = plt.subplots(figsize=(10, 6))
-fig.canvas.manager.set_window_title('Live Lab ECG Monitor')
+fig, ax = plt.subplots()
+
+# Force the outer container to be bright red to track alignment leakage
+fig.patch.set_facecolor('red') 
+# Keep the inside plot tracking section completely black
+ax.set_facecolor('black')
 
 def animate(i):
     if not os.path.exists(CSV_FILE_PATH):
