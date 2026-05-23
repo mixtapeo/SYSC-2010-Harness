@@ -8,9 +8,14 @@ if you dont have a master image already, flash piOS, load it onto a pi, configur
    `sudo dd if=/media/mix/Local\ Disk/master.img of=/dev/mmcblk0 bs=4M status=progress conv=fsync`
 
 # Explaination of files in this repo (part of the master image at link)
-1. ecg_live_dashboard.py: monitors the CSV at CSV_FILE_PATH and creates a matplotlib graph.
-2. ~/.config/autostart/plotter.desktop (for X11, not wayland): the autostart will launch the vnc server and also launch the ecg_live_dashboard.py with right environment.
+1. [ecg_live_dashboard.py](ecg_live_dashboard.py): monitors the CSV at CSV_FILE_PATH and creates a matplotlib graph.
+2. ~/.config/autostart/plotter.desktop (for X11, not wayland): the autostart exec launcher.sh which will create 1 vnc server and launch [ecg_live_dashboard.py](ecg_live_dashboard.py) with right environment.
 3. Enable ssh and vnc with sudo raspi-config. For previous step to work also change to ui backend to x11 instead of wayland
+4. Generator.py wil create random values to test the display
+5. Need to update imgflasher.py to automate bulk creation of pis. Probably dont need since only need to map dchp to mac on carleton's wifi.
+6. [run_dashboard_from_ssh.py](run_dashboard_from_ssh.sh) is for local debugging of the ecg script. Will launch a new ecg live and connect to main display. Useful for running the script from ssh where there is no screen attached.
 
-# Notes
-1. pi gets really hot (90degC) when plotter and VNC connected. Maybe get a cooler each?
+On the pi:
+- Desktop/plotter:
+    - [ecg_live_dashboard.py](ecg_live_dashboard.py) [run_dashboard_from_ssh.py](run_dashboard_from_ssh.sh), [generator.py](generator.py), [launcher.sh](launcher.sh)
+- imgflasher.py, pishrink.sh are for your own linux machine to make master images.
