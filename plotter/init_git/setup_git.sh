@@ -5,7 +5,7 @@
 # ==========================================
 # pulls gh token from the ./ghp_secret
 GITHUB_TOKEN=$(cat ./ghp_secret | tr -d '[:space:]')
-GITHUB_EMAIL="yourlab-pis@yourschool.edu"
+GITHUB_EMAIL=""
 
 # Uses the Pi's hostname (e.g., "pi-lab-01") to label the key in GitHub
 PI_HOSTNAME=$(hostname)
