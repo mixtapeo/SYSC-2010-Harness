@@ -19,3 +19,9 @@ On the pi:
 - Desktop/plotter:
     - [ecg_live_dashboard.py](ecg_live_dashboard.py) [run_dashboard_from_ssh.py](run_dashboard_from_ssh.sh), [generator.py](generator.py), [launcher.sh](launcher.sh)
 - imgflasher.py, pishrink.sh are for your own linux machine to make master images.
+
+# Setting up the ssh keys for github shared account (sysc2010cu@outlook.com)
+1. On the github account, go to Settings > Developer Settings > Personal access tokens > Tokens (classic).
+2. Generate a new token and give it only the admin:public_key scope (or write:public_key).
+3. Copy the token to ghp_secret within init_git and put that key in there.
+4. Make a new image with this key in it. The script will delete the token once its used on first startup and make a new file .created to mark the deletion of key and creation of ssh key.
