@@ -4,7 +4,7 @@
 # Configuration
 # ==========================================
 # pulls gh token from the ./ghp_secret
-GITHUB_TOKEN=$(cat ./ghp_secret | tr -d '[:space:]')
+GITHUB_TOKEN=$(cat /home/user/Desktop/plotter/init_git/ghp_secret | tr -d '[:space:]')
 GITHUB_EMAIL="sysc2010cu@outlook.com"
 
 # Create a unique id for pi, so ssh key name is recognisable
@@ -58,6 +58,10 @@ else
     echo "❌ Failed to add key. HTTP Status: $HTTP_RESPONSE"
     cat /tmp/gh_api_response.json
 fi
+
+echo "Configuring Git identity..."
+git config --global user.email "$GITHUB_EMAIL"
+git config --global user.name "$KEY_TITLE"
 
 # Clean up temp file
 rm -f /tmp/gh_api_response.json

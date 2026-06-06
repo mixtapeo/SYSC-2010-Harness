@@ -22,7 +22,7 @@ On the pi:
 - Desktop/plotter:
     - [ecg_live_dashboard.py](ecg_live_dashboard.py) [run_dashboard_from_ssh.py](run_dashboard_from_ssh.sh), [generator.py](generator.py), [launcher.sh](launcher.sh)
 - Desktop/plotter/init_git:
-   - Ghp token will be in plaintext in this folder, and should be flashed on image that all pis use. Script will run and give an ssh key for each pi upon first startup and then remove the ghp key. Thus, all pi's will be logged in as soon as image is booted.
+   - Ghp token will be in plaintext in this folder, and should be flashed on image that all pis use. Script will run and give an ssh key for each pi upon first startup and then remove the ghp key. Thus, all pi's will be logged in as soon as image is booted. Each key will have the hwid of the pi appended to the name.
 - imgflasher.py, pishrink.sh are for your own linux machine to make master images.
 
 # Setting up the ssh keys for github shared account (sysc2010cu@outlook.com)
@@ -45,3 +45,5 @@ cp /etc/xdg/autostart/lxpolkit.desktop ~/.config/autostart/
 
 3. Add a rule telling the VNC desktop to keep it hidden/disabled
 echo "Hidden=true" >> ~/.config/autostart/lxpolkit.desktop
+
+- keys will be at https://github.com/settings/keys
