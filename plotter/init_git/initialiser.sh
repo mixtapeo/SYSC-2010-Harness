@@ -3,9 +3,9 @@
 # ==========================================
 # Absolute Paths Configuration
 # ==========================================
-MARKER_FILE="./.created"
-SETUP_SCRIPT="./setup_git.sh"
-SECRET_FILE="./ghp_secret"
+MARKER_FILE="/home/user/Desktop/plotter/init_git/created"
+SETUP_SCRIPT="/home/user/Desktop/plotter/init_git/setup_git.sh"
+SECRET_FILE="/home/user/Desktop/plotter/init_git/ghp_secret"
 
 # ==========================================
 # Execution Logic

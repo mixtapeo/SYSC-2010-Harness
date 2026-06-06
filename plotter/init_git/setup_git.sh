@@ -7,8 +7,13 @@
 GITHUB_TOKEN=$(cat ./ghp_secret | tr -d '[:space:]')
 GITHUB_EMAIL="sysc2010cu@outlook.com"
 
-# Uses the Pi's hostname (e.g., "pi-lab-01") to label the key in GitHub
+# create a unique id for pi, so ssh key name is recognisable
 PI_HOSTNAME=$(hostname)
+KEY_PATH="$HOME/.ssh/id_ed25519"
+PI_SERIAL=$(tr -d '\0' < /sys/firmware/devicetree/base/serial-number)
+# Combine them so GitHub sees "raspberrypi-10000000xxxxxx"
+KEY_TITLE="${BASE_HOSTNAME}-${PI_SERIAL}"
+
 KEY_PATH="$HOME/.ssh/id_ed25519"
 
 # ==========================================
@@ -39,7 +44,7 @@ HTTP_RESPONSE=$(curl -s -w "%{http_code}" -o /tmp/gh_api_response.json \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
   https://api.github.com/user/keys \
-  -d "{\"title\":\"$PI_HOSTNAME\",\"key\":\"$PUB_KEY\"}")
+  -d "{\"title\":\"$KEY_TITLE\",\"key\":\"$PUB_KEY\"}")
 
 # 4. Handle the response
 if [ "$HTTP_RESPONSE" -eq 201 ]; then
