@@ -42,7 +42,7 @@ def animate(i):
         recent_data = df.tail(200)
 
         ax.clear()
-        ax.plot(recent_data['timestamp'], recent_data['ecg_value'], color='#00ffcc', linewidth=2)
+        ax.plot(recent_data['timestamp'], recent_data['value'], color='#00ffcc', linewidth=2)
 
         # ax.set_title("Real-Time Student ECG Signal Input", fontsize=14, color='white', pad=15)
         ax.set_ylabel("Voltage (mV)", fontsize=12)

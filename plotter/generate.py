@@ -14,7 +14,7 @@ print("Press Ctrl+C to stop the stream.\n")
 
 # Initialize file with headers if it doesn't exist
 if not os.path.exists(CSV_FILE_PATH):
-    df_init = pd.DataFrame(columns=['timestamp', 'ecg_value'])
+    df_init = pd.DataFrame(columns=['timestamp', 'value'])
     df_init.to_csv(CSV_FILE_PATH, index=False)
 
 frame = 0
@@ -50,7 +50,7 @@ while True:
     ecg_signal += channel_noise
 
     # Structure data entry row
-    new_data = pd.DataFrame([[current_time, ecg_signal]], columns=['timestamp', 'ecg_value'])
+    new_data = pd.DataFrame([[current_time, ecg_signal]], columns=['timestamp', 'value'])
     
     # Append cleanly to the CSV without locking up the file system
     new_data.to_csv(CSV_FILE_PATH, mode='a', header=False, index=False)
