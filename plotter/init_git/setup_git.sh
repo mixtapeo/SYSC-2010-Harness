@@ -7,19 +7,17 @@
 GITHUB_TOKEN=$(cat ./ghp_secret | tr -d '[:space:]')
 GITHUB_EMAIL="sysc2010cu@outlook.com"
 
-# create a unique id for pi, so ssh key name is recognisable
+# Create a unique id for pi, so ssh key name is recognisable
 PI_HOSTNAME=$(hostname)
-KEY_PATH="$HOME/.ssh/id_ed25519"
 PI_SERIAL=$(tr -d '\0' < /sys/firmware/devicetree/base/serial-number)
 # Combine them so GitHub sees "raspberrypi-10000000xxxxxx"
-KEY_TITLE="${BASE_HOSTNAME}-${PI_SERIAL}"
-
+KEY_TITLE="${PI_HOSTNAME}-${PI_SERIAL}"
 KEY_PATH="$HOME/.ssh/id_ed25519"
 
 # ==========================================
 # Execution
 # ==========================================
-echo "Starting SSH key generation and upload for: $PI_HOSTNAME"
+echo "Starting SSH key generation and upload for: $KEY_TITLE"
 
 # 1. Generate the SSH Key (if it doesn't already exist)
 if [ ! -f "$KEY_PATH" ]; then
@@ -35,7 +33,7 @@ fi
 PUB_KEY=$(cat "${KEY_PATH}.pub")
 
 # 3. Upload to GitHub via REST API
-echo "Uploading public key to GitHub under the name '$PI_HOSTNAME'..."
+echo "Uploading public key to GitHub under the name '$KEY_TITLE'..."
 
 # We use curl to send the key directly to GitHub's API
 HTTP_RESPONSE=$(curl -s -w "%{http_code}" -o /tmp/gh_api_response.json \
@@ -48,7 +46,7 @@ HTTP_RESPONSE=$(curl -s -w "%{http_code}" -o /tmp/gh_api_response.json \
 
 # 4. Handle the response
 if [ "$HTTP_RESPONSE" -eq 201 ]; then
-    echo "✅ Success! Key '$PI_HOSTNAME' added to GitHub."
+    echo "✅ Success! Key '$KEY_TITLE' added to GitHub."
     
     # 5. Automatically accept the GitHub host key so the first clone doesn't prompt the user
     echo "Adding GitHub to known_hosts..."
