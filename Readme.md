@@ -47,3 +47,13 @@ cp /etc/xdg/autostart/lxpolkit.desktop ~/.config/autostart/
 echo "Hidden=true" >> ~/.config/autostart/lxpolkit.desktop
 
 - keys will be at https://github.com/settings/keys
+
+# Lab 2
+apt installed swig and sudo apt install -y liblgpio-dev python3-lgpio to install pip install adafruit-circuitpython-ads1x15
+
+sudo nano /boot/firmware/config.txt 
+add dtoverlay=i2c2 at the end. This will allow Physical Pin 7 (GPIO 4) and Physical Pin 29 (GPIO 5) to be mapped to I2C Bus 2
+
+verify with i2cdetect -y 2, will see a 48 in the grid
+
+also need pull up resistors. i used 5.1kohm ones
