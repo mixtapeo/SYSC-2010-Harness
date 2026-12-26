@@ -48,6 +48,9 @@ echo "Hidden=true" >> ~/.config/autostart/lxpolkit.desktop
 
 - keys will be at https://github.com/settings/keys
 
+# for lab1:
+pin 16 goes to button and so does any gnd pin.
+
 # Lab 2
 apt installed swig and sudo apt install -y liblgpio-dev python3-lgpio to install pip install adafruit-circuitpython-ads1x15
 
