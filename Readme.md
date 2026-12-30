@@ -60,3 +60,7 @@ add dtoverlay=i2c2 at the end. This will allow Physical Pin 7 (GPIO 4) and Physi
 verify with i2cdetect -y 2, will see a 48 in the grid
 
 also need pull up resistors. i used 5.1kohm ones
+
+features wanted:
+signal generator.
+Two graphs (generated signal and incoming signal)

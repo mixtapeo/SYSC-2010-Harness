@@ -1,2 +1,4 @@
 plotter/init_git/ghp_secret
 plotterOld/
+signal_generator/__pycache__/*
+__pycache__/*

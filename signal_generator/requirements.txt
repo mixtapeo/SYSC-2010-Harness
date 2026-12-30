@@ -1,0 +1,2 @@
+adafruit-circuitpython-mcp4725
+adafruit-extended-bus
